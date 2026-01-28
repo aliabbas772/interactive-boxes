@@ -1,0 +1,264 @@
+:root {
+  --primary-color: #ff6b82;
+  --font-family: "Inter", sans-serif;
+  --border-color: #e0e0e0;
+  --text-main: #212121;
+  --text-secondary: #757575;
+  --bg-active: #fff9fa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: #ffffff;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 400px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.header .line {
+  flex-grow: 1;
+  height: 1.4px;
+  background-color: var(--border-color);
+}
+
+.header .title {
+  font-size: 21px;
+  color: var(--primary-color);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.boxes {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+}
+
+.offer-box {
+  border: 1px solid var(--border-color);
+  padding: 15px;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+}
+
+.offer-box:hover {
+  border: 2px solid var(--primary-color);
+  background-color: var(--bg-active);
+}
+
+.offer-box.active {
+  border: 2px solid var(--primary-color);
+  background-color: var(--bg-active);
+}
+
+.badge-popular {
+  position: absolute;
+  top: -10px;
+  right: 15px;
+  color: #fff;
+  font-family: sans-serif;
+  background-color: var(--primary-color);
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.box-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 5px;
+}
+
+.radio-container {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.radio-container input {
+  opacity: 0;
+  position: absolute;
+}
+
+.radio-container label {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+}
+
+.offer-box.active .radio-container label {
+  border-color: var(--primary-color);
+}
+
+.offer-box.active .radio-container label::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+.footer .free-delivery {
+  color: var(--primary-color);
+}
+
+.add-to-cart-btn {
+  border: none;
+  background-color: var(--primary-color);
+  color: var(--bg-active);
+  padding: 8px 15px;
+  border-radius: 4px;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.add-to-cart-btn .plus {
+  font-size: 25px;
+}
+
+.powered {
+  color: #a49e9e;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 230;
+  padding: 4px;
+  text-align: right;
+}
+
+.offer-info {
+  display: flex;
+  flex-direction: column;
+  padding-right: 3px;
+  flex-grow: 1;
+}
+
+.offer-info .unit-count {
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.offer-info .discount {
+  background-color: var(--primary-color);
+  padding: 2px 5px;
+  border-radius: 1px;
+  color: #fff;
+  font-weight: 50;
+  font-size: 15px;
+}
+
+.offer-info .sub-text {
+  font-size: 14px;
+  padding-top: 5px;
+  padding-left: 3px;
+  font-weight: 150;
+}
+
+.price-info {
+  display: flex;
+  flex-direction: column;
+  padding: 7px;
+}
+
+.price-info .old-price {
+  font-size: 12px;
+  text-decoration: line-through;
+  color: #cbc6c6;
+}
+
+.price-info .new-price {
+  font-size: 16px;
+}
+
+.box-option {
+  margin-top: 15px;
+  width: 200px;
+  display: none;
+}
+
+.offer-box.active .box-option {
+  display: block;
+}
+
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+  justify-content: center;
+}
+
+.row-label {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--text-main);
+}
+
+.box-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.box-wrapper label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.box-wrapper select {
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: white;
+  font-weight: 200;
+  outline: none;
+}
